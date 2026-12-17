@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nannanii.github.io/gongmuwon-calc/sitemap.xml

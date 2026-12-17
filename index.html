@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>공무원 급여·연가·여비 계산기 | nannanii.github.io</title>
+<meta name="description" content="2026년 봉급표 기준 공무원 월급·실수령액, 연가보상비, 국내 출장 여비를 설치·로그인 없이 브라우저에서 바로 계산하는 무료 계산기로 안내합니다.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="공무원 계산기">
+<meta name="theme-color" content="#0e2440">
+<meta name="format-detection" content="telephone=no">
+
+<!-- 네이버 서치어드바이저 사이트 소유 확인 -->
+<meta name="naver-site-verification" content="8027734c8c1790fd3a4eaf6c76ff1b33a32c78cc" />
+
+<link rel="canonical" href="https://nannanii.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="공무원 계산기">
+<meta property="og:title" content="공무원 급여·연가·여비 계산기">
+<meta property="og:description" content="2026년 봉급표로 월급·실수령액·연가보상비·출장 여비를 한 화면에서 계산합니다.">
+<meta property="og:url" content="https://nannanii.github.io/">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2f57'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial,sans-serif' font-size='16' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EA%B3%B5%3C/text%3E%3C/svg%3E">
+
+<style>
+  :root {
+    --bg: #f3f6fb;
+    --surface: #ffffff;
+    --ink: #0e2440;
+    --muted: #5c6f85;
+    --line: #e3eaf3;
+    --brand: #1b4fd8;
+    --brand-dark: #123a9e;
+    --brand-soft: #ecf2ff;
+    --teal: #0f766e;
+    --teal-soft: #e6f6f3;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(15, 37, 64, .04), 0 8px 24px rgba(15, 37, 64, .06);
+    --shadow-lg: 0 18px 48px rgba(15, 37, 64, .14);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--brand); }
+  .wrap { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  header.site {
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, .86);
+  }
+  .site-inner {
+    display: flex; align-items: center; gap: 10px;
+    height: 60px;
+  }
+  .logo {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 8px;
+    background: #0f2f57; color: #fff;
+    font-size: 15px; font-weight: 700; letter-spacing: -.02em;
+  }
+  .site-name { font-weight: 700; font-size: 16px; letter-spacing: -.01em; }
+
+  main { padding: 64px 0 72px; }
+  .hero { text-align: center; }
+  .eyebrow {
+    display: inline-block;
+    margin: 0 0 18px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    font-size: 13px; font-weight: 600;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(26px, 5.2vw, 40px);
+    line-height: 1.32;
+    letter-spacing: -.02em;
+  }
+  h1 strong { color: var(--brand); }
+  .lede {
+    margin: 0 auto 32px;
+    max-width: 560px;
+    color: var(--muted);
+    font-size: clamp(15px, 2.4vw, 17px);
+  }
+
+  .cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 17px; font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--shadow-lg);
+    transition: background .15s ease, transform .15s ease;
+  }
+  .cta:hover, .cta:focus-visible { background: var(--brand-dark); transform: translateY(-1px); }
+  .cta:focus-visible { outline: 3px solid #b9caf7; outline-offset: 3px; }
+  .cta .arrow { font-size: 15px; transform: translateY(1px); }
+  .cta-note { margin: 14px 0 0; color: var(--muted); font-size: 13.5px; }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 52px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+    text-align: left;
+  }
+  .card .k { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: var(--teal); }
+  .card .v { display: block; font-size: 14.5px; color: var(--muted); }
+
+  .links {
+    margin: 40px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .links a { text-decoration: none; border-bottom: 1px solid #c9d8f5; }
+  .links a:hover { border-bottom-color: var(--brand); }
+  .links .sep { margin: 0 10px; color: #c2cede; }
+
+  footer.site {
+    border-top: 1px solid var(--line);
+    padding: 26px 0 34px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer.site p { margin: 0; }
+
+  @media (max-width: 680px) {
+    main { padding: 44px 0 56px; }
+    .cards { grid-template-columns: 1fr; margin-top: 40px; }
+    .cta { display: flex; justify-content: center; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <span class="logo" aria-hidden="true">공</span>
+    <span class="site-name">공무원 계산기</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <p class="eyebrow">2026년 봉급표 기준 · 무료</p>
+      <h1>공무원 <strong>급여·연가·여비</strong> 계산기</h1>
+      <p class="lede">봉급표부터 실수령액, 연가보상비, 국내 출장 여비까지 한 화면에서 계산합니다. 설치나 로그인 없이 브라우저에서 바로 쓸 수 있습니다.</p>
+
+      <a class="cta" href="https://nannanii.github.io/gongmuwon-calc/">
+        공무원 급여·연가·여비 계산기 바로가기
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <p class="cta-note">계산은 사용자의 브라우저에서만 이루어지며, 입력한 값은 어디에도 저장·전송되지 않습니다.</p>
+    </div>
+
+    <ul class="cards">
+      <li class="card">
+        <span class="k">급여·실수령액</span>
+        <span class="v">9급~5급 호봉별 봉급에 정근수당·정액급식비·직급보조비·초과근무수당과 공제를 반영합니다.</span>
+      </li>
+      <li class="card">
+        <span class="k">연가보상비</span>
+        <span class="v">남은 연가일수와 기준에 따라 연가보상비 지급액을 계산합니다.</span>
+      </li>
+      <li class="card">
+        <span class="k">출장 여비</span>
+        <span class="v">관내·관외 국내 출장 여비를 일수와 직급에 맞춰 확인합니다.</span>
+      </li>
+    </ul>
+
+    <p class="links">
+      <a href="https://nannanii.github.io/gongmuwon-calc/about.html">계산기 소개</a>
+      <span class="sep">|</span>
+      <a href="https://nannanii.github.io/gongmuwon-calc/privacy.html">개인정보처리방침</a>
+    </p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 공무원 계산기 · 참고용 계산 결과이며 법적 효력은 없습니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>
